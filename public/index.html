@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Amazon Annual Report - RAG Q&A</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Amazon Annual Report — RAG Q&A</h1>
+    <p class="subtitle">Ask a question. Retrieval via pgvector, reranking + answering via Gemini.</p>
+
+    <form id="ask-form">
+      <input type="text" id="question" placeholder="e.g. What was Amazon's total revenue in 2023?" autocomplete="off" required />
+      <button type="submit" id="ask-btn">Ask</button>
+    </form>
+
+    <div id="status"></div>
+
+    <div id="stock-banner" class="hidden"></div>
+
+    <div id="answer-section" class="hidden">
+      <h2>Answer</h2>
+      <div id="answer-text" class="answer-box"></div>
+    </div>
+
+    <div id="chunks-section" class="hidden">
+      <h2>Retrieved Chunks</h2>
+      <p class="hint">
+        Chunks with a <span class="badge used">USED</span> badge were the ones actually sent to the LLM
+        after reranking. Similarity is cosine similarity from pgvector; Rerank score (0-10) is the LLM's
+        relevance judgment.
+      </p>
+      <div id="chunks-list"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
